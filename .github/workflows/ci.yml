@@ -1,0 +1,27 @@
+
+name: README CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check README exists
+        run: test -f README.md
+
+      - name: Check README title
+        run: grep -q "^# Pull Request Practice$" README.md
+
+      - name: CI successful
+        run: echo "README checks passed successfully!"
